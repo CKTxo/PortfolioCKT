@@ -1,339 +1,549 @@
 <!DOCTYPE html>
-<html>
+<html lang="th">
 <head>
-  <base target="_top">
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>My Portfolio</title>
-   <!-- LOGO WEB -->
-  <link rel="shortcut icon" href="Iconweb.png" type="image/x-icon"
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600&family=Kanit:wght@300;400;600&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chatdanai Kongsiri — Test Report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Thai:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0B1220;
+    --panel:#111A2C;
+    --panel-2:#0E1626;
+    --line:#24304A;
+    --text:#EDEFF4;
+    --muted:#8B96AA;
+    --amber:#E8A33D;
+    --blue:#5FA8D3;
+    --mono: 'IBM Plex Mono', monospace;
+    --sans: 'Noto Sans Thai', 'IBM Plex Sans', sans-serif;
+  }
 
-  <!-- Bootstrap -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
 
-  <!-- Bootstrap Icons -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
 
-  <!-- AOS Animation -->
-  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+  ::selection{background:var(--amber);color:#0B1220;}
 
-  <style>
-    /* ------------- CSS Variables for Theme ------------- */
-    :root {
-      --bg-color: #f0f7ff;
-      --text-color: #333;
-      --card-bg: #ffffff;
-      --nav-bg: #ffffff;
-      --accent-color: #a7c8ff;
-      --accent-text: #3c5788;
-    }
+  a{color:var(--blue);text-decoration:none;}
+  a:hover{text-decoration:underline;}
 
-    body.dark-mode {
-      --bg-color: #0f1520;
-      --text-color: #e3ecff;
-      --card-bg: #1c2230;
-      --nav-bg: #161c27;
-      --accent-color: #6ea8ff;
-      --accent-text: #d4e3ff;
-    }
+  *:focus-visible{
+    outline:2px solid var(--amber);
+    outline-offset:3px;
+  }
 
-    /* ---------------- Base Styles ---------------- */
-    body {
-      font-family: "Prompt", "Kanit", sans-serif;
-      background: var(--bg-color);
-      color: var(--text-color);
-      scroll-behavior: smooth;
-    }
+  .wrap{
+    max-width:860px;
+    margin:0 auto;
+    padding:0 24px;
+  }
 
-    section {
-      padding: 100px 0;
-    }
+  /* ---------- top bar ---------- */
+  .topbar{
+    border-bottom:1px solid var(--line);
+    background:var(--panel-2);
+    position:sticky;
+    top:0;
+    z-index:10;
+  }
+  .topbar-inner{
+    max-width:860px;
+    margin:0 auto;
+    padding:14px 24px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--muted);
+  }
+  .topbar .dots{display:flex;gap:6px;}
+  .topbar .dots span{width:9px;height:9px;border-radius:50%;display:inline-block;background:var(--line);}
+  .topbar .dots span:nth-child(1){background:#E8635F;}
+  .topbar .dots span:nth-child(2){background:var(--amber);}
+  .topbar .dots span:nth-child(3){background:#5FBF7A;}
+  .topbar .path{color:var(--muted);}
+  .topbar .status{color:var(--amber);}
 
-    .navbar {
-      background: var(--nav-bg) !important;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-    }
+  /* ---------- hero / run header ---------- */
+  .hero{
+    padding:72px 0 40px;
+    border-bottom:1px solid var(--line);
+  }
 
-    .nav-link {
-      color: var(--text-color) !important;
-    }
-    .nav-link:hover {
-      color: var(--accent-color) !important;
-    }
+  .hero-top{
+    display:flex;
+    align-items:flex-start;
+    gap:28px;
+    margin-bottom:6px;
+  }
+  .avatar-frame{
+    flex:0 0 auto;
+    width:112px;
+  }
+  .avatar-frame img{
+    width:112px;
+    height:112px;
+    object-fit:cover;
+    border-radius:8px;
+    border:1px solid var(--line);
+    display:block;
+  }
+  .avatar-frame .cap{
+    font-family:var(--mono);
+    font-size:10px;
+    color:var(--muted);
+    margin-top:6px;
+    display:flex;
+    align-items:center;
+    gap:5px;
+  }
+  .avatar-frame .cap .dot{
+    width:6px;height:6px;border-radius:50%;
+    background:#5FBF7A;
+    flex:0 0 auto;
+  }
+  .hero-text{flex:1 1 auto;min-width:0;}
 
-    .card, .resume-box {
-      background: var(--card-bg) !important;
-      color: var(--text-color) !important;
-      border: 1px solid rgba(167,200,255,0.4);
-      border-radius: 12px;
-      box-shadow: 0 8px 22px rgba(0,0,0,0.1);
-      padding: 20px;
-      margin-bottom: 25px;
-    }
+  @media (max-width:560px){
+    .hero-top{flex-direction:column;align-items:flex-start;}
+  }
+  .run-line{
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--muted);
+    margin-bottom:18px;
+  }
+  .run-line .prompt{color:var(--blue);}
+  .caret{
+    display:inline-block;
+    width:8px;height:16px;
+    background:var(--amber);
+    margin-left:2px;
+    vertical-align:-2px;
+    animation:blink 1s steps(1) infinite;
+  }
+  @keyframes blink{50%{opacity:0;}}
 
-    /* Back to Top Button */
-    #backToTop {
-      position: fixed;
-      bottom: 30px;
-      right: 30px;
-      z-index: 9999;
-      display: none;
-      border-radius: 50%;
-      width: 55px;
-      height: 55px;
-      font-size: 22px;
-      border: none;
-      background: var(--accent-color);
-      color: white;
-      cursor: pointer;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-    }
-    #backToTop:hover {
-      background: var(--accent-text);
-    }
+  h1.name{
+    font-family:var(--sans);
+    font-weight:700;
+    font-size:clamp(34px,6vw,52px);
+    margin:0 0 8px;
+    letter-spacing:-0.01em;
+  }
+  .role-line{
+    font-size:18px;
+    color:var(--muted);
+    margin:0 0 28px;
+  }
+  .role-line strong{color:var(--text);font-weight:600;}
 
-    /* Theme toggle button */
-    #themeToggle {
-      border-radius: 50px;
-      border-color: var(--accent-color);
-      color: var(--accent-text);
-      transition: 0.3s;
-    }
-    #themeToggle:hover {
-      background: var(--accent-color);
-      color: white;
-    }
+  .hero-meta{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:14px;
+    margin-top:8px;
+  }
+  .meta-card{
+    border:1px solid var(--line);
+    background:var(--panel);
+    border-radius:6px;
+    padding:14px 16px;
+  }
+  .meta-card .k{
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--muted);
+    margin-bottom:4px;
+  }
+  .meta-card .v{
+    font-size:15px;
+    color:var(--text);
+    font-weight:500;
+  }
 
-    /* Profile Image Styles */
-    .profile-img {
-      width: 150px;
-      height: 150px;
-      object-fit: cover;
-      border-radius: 50%;
-      border: 3px solid var(--accent-color);
-      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
-      transition: transform 0.3s, box-shadow 0.3s;
-    }
-    .profile-img:hover {
-      transform: scale(1.1);
-      box-shadow: 0 8px 25px rgba(0,0,0,0.25);
-    }
-    body.dark-mode .profile-img {
-      border-color: var(--accent-color);
-    }
-  </style>
+  /* ---------- section shell w/ gutter ---------- */
+  section{
+    padding:52px 0;
+    border-bottom:1px solid var(--line);
+  }
+  section:last-of-type{border-bottom:none;}
+
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    gap:12px;
+    margin-bottom:28px;
+  }
+  .section-head .tag{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--amber);
+    border:1px solid rgba(232,163,61,0.4);
+    background:rgba(232,163,61,0.08);
+    padding:3px 8px;
+    border-radius:4px;
+    white-space:nowrap;
+  }
+  .section-head h2{
+    font-size:22px;
+    font-weight:700;
+    margin:0;
+  }
+
+  /* ---------- about / suite summary ---------- */
+  .about-text{
+    color:var(--text);
+    font-size:16px;
+    max-width:70ch;
+    margin-bottom:28px;
+  }
+
+  .checklist{
+    display:grid;
+    gap:10px;
+  }
+  .check-row{
+    display:grid;
+    grid-template-columns:22px 1fr auto;
+    align-items:center;
+    gap:12px;
+    padding:12px 14px;
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:6px;
+  }
+  .check-row .mark{
+    color:var(--amber);
+    font-family:var(--mono);
+    font-weight:600;
+  }
+  .check-row .label{font-size:15px;}
+  .check-row .status{
+    font-family:var(--mono);
+    font-size:11px;
+    color:#5FBF7A;
+    background:rgba(95,191,122,0.1);
+    border:1px solid rgba(95,191,122,0.35);
+    padding:2px 8px;
+    border-radius:999px;
+  }
+
+  /* ---------- experience as test cases ---------- */
+  .case{
+    border:1px solid var(--line);
+    background:var(--panel);
+    border-radius:8px;
+    margin-bottom:20px;
+    overflow:hidden;
+  }
+  .case-head{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    padding:16px 20px;
+    background:var(--panel-2);
+    border-bottom:1px solid var(--line);
+  }
+  .case-id{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--blue);
+  }
+  .case-title{
+    font-size:17px;
+    font-weight:600;
+    color:var(--text);
+    margin-top:2px;
+  }
+  .case-meta{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--muted);
+    text-align:right;
+  }
+  .case-pass{
+    font-family:var(--mono);
+    font-size:11px;
+    color:#5FBF7A;
+    border:1px solid rgba(95,191,122,0.35);
+    background:rgba(95,191,122,0.1);
+    padding:2px 9px;
+    border-radius:999px;
+  }
+  .case-body{padding:18px 20px 22px;}
+  .case-body .steps-label{
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--muted);
+    margin-bottom:10px;
+  }
+  .case-body ul{
+    margin:0;
+    padding-left:18px;
+  }
+  .case-body li{
+    margin-bottom:6px;
+    color:var(--text);
+    font-size:15px;
+  }
+
+  /* ---------- tools grid ---------- */
+  .tools-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(150px,1fr));
+    gap:10px;
+  }
+  .tool-chip{
+    border:1px solid var(--line);
+    background:var(--panel);
+    border-radius:6px;
+    padding:12px 14px;
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--text);
+  }
+
+  /* ---------- footer / contact ---------- */
+  footer{
+    padding:48px 0 64px;
+  }
+  .contact-box{
+    border:1px solid var(--line);
+    background:var(--panel);
+    border-radius:8px;
+    padding:28px;
+    text-align:left;
+  }
+  .contact-box .head{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--amber);
+    margin-bottom:10px;
+  }
+  .contact-box a.email{
+    font-size:20px;
+    font-weight:600;
+    color:var(--text);
+  }
+  .contact-box a.email:hover{color:var(--blue);}
+  .footnote{
+    margin-top:20px;
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--muted);
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .caret{animation:none;}
+  }
+</style>
 </head>
 <body>
 
-<!-- NAVBAR -->
-<nav class="navbar navbar-expand-lg navbar-light fixed-top">
-  <div class="container">
-    <a class="navbar-brand fw-bold" href="#">
-      <i class="bi bi-house-door-fill me-2"></i>MyPortfolio
-    </a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-    <div class="collapse navbar-collapse" id="navbarNav">
-      <ul class="navbar-nav ms-auto align-items-center">
-        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
-        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
-        <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
-        <li class="nav-item"><a class="nav-link" href="#resume">Resume</a></li>
-        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
-        <li class="nav-item">
-          <button id="themeToggle" class="btn btn-outline-secondary ms-3">🌙 Dark</button>
-        </li>
-      </ul>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <span class="dots"><span></span><span></span><span></span></span>
+      <span class="path">resume / chatdanai_kongsiri.report</span>
+      <span class="status" id="topbar-status">RUNNING…</span>
     </div>
   </div>
-</nav>
 
-<!-- ============================
-     HOME
-============================= -->
-<section id="home">
-  <div class="container text-center" data-aos="fade-up">
-    <h1 class="fw-bold display-4">Welcome to My Portfolio</h1>
-    <p class="lead mt-3"></p>
+  <div class="wrap">
 
-    <!-- Profile Card with Image -->
-    <div class="card mt-4 text-center d-flex flex-column align-items-center" data-aos="fade-up">
-      <!-- รูปโปรไฟล์ -->
-      <img src="https://scontent.fbkk5-5.fna.fbcdn.net/v/t1.6435-9/143465501_2882609395319632_2809465164719862097_n.jpg?_nc_cat=104&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=XUZXPtE1oScQ7kNvwHyyY5U&_nc_oc=Adn42VyBrqcLCfmoaWnemzxloQZkpTlZvq4VLXkr1tSAYR3kZcbTnp-Gml_lFq3LiMQ&_nc_zt=23&_nc_ht=scontent.fbkk5-5.fna&_nc_gid=lSG0-Mgfocbx4Fu_tw-UAQ&oh=00_AfgARBku4A4abfF9xcHc71-rCgKvKS-Txohg2mTWtVx7kQ&oe=6952F0BE" 
-           alt="Profile Picture" 
-           class="profile-img mb-3">
-      
-      <h5 class="fw-bold">Chatdanai Kongsiri</h5>
-      <p>สวัสดีครับ ผมชื่อ ฉัตรดนัย คงศิริ อายุ 26 ปี</p>
-      <p>จบการศึกษาจาก : Rajamangala University of Technology Bachelor of Arts : Information system</p>
-      <p>ปัจจุบันทำงานอยู่ที่ : เป็นพนักงาน Outsource ของ AWARE CORPORATION LIMITED ทำใน Role Software tester Project ของธนาคาร</p>
-    </div>
-  </div>
-</section>
+    <section class="hero" style="border-top:none;">
+      <div class="run-line"><span class="prompt">$</span> whoami<span class="caret"></span></div>
 
-<!-- ABOUT -->
-<section id="about" class="bg-light">
-  <div class="container" data-aos="fade-right">
-    <h2 class="fw-bold mb-4">About Me</h2>
-    <div class="card">
-      <p>มีความรู้ความเข้าใจด้านการทดสอบซอฟต์แวร์, ทักษะการวิเคราะห์และออกแบบ Test Case, ทักษะการทดสอบในรูปแบบต่างๆ </p>
-      <p>─ Functional Testing</p>
-      <p>─ Performance Testing</p>
-      <p>─ API Testing</p>
-      <p>─ Security Testing</p>
-      <p>มีความรู้ความเข้าใจด้านการทำงานกับเครื่องมือ หรือ Tools ต่างๆ</p>
-      <p>─ Test Management Tools</p>
-      <p>─ Defect Tracking Tools</p>
-      <p>มีความรู้พื้นฐานเกี่ยวกับฐานข้อมูลและภาษา SQL</p>
-      <p>─ Database and SQL</p>
-      <p>มีความรู้พื้นฐานเข้าใจภาพรวมของธุรกิจ</p>
-      <p>─ Business Analysis</p>
-    </div>
-  </div>
-</section>
-
-<!-- PROJECTS -->
-<section id="projects">
-  <div class="container" data-aos="fade-left">
-    <h2 class="fw-bold mb-5">Projects</h2>
-    <div class="row g-4">
-      <div class="col-md-4">
-        <div class="card h-100" data-aos="zoom-in">
-          <h5 class="card-title">บริษัท ซอฟต์สแควร์ อินเตอร์เนชั่นแนล จำกัด</h5>
-          <h5 class="card-title">Project : ภายในองค์กร</h5>
-          <h6 class="card-title">Experience : 3 Month Apprentice </h6>
-          <p>Role: Junior developer</p>
-          <p>Responsibilities</p>
-          <p>• Confirm Customer requirements from Senior developer</p>
-          <p>• Design Database</p>
-          <p>• Develop both the front-end and back-end</p>
-          <p>• Present the project and provide weekly progress</p>
+      <div class="hero-top">
+        <div class="avatar-frame">
+          <img src="profile.jpg" alt="Chatdanai Kongsiri">
+          <div class="cap"><span class="dot"></span>attached: profile.jpg</div>
+        </div>
+        <div class="hero-text">
+          <h1 class="name">ฉัตรดนัย คงศิริ</h1>
+          <p class="role-line"><strong>Software Tester (QA)</strong> — Functional · API · Performance · Security Testing</p>
         </div>
       </div>
-      <div class="col-md-4">
-        <div class="card h-100" data-aos="zoom-in">
-          <h5 class="card-title">บริษัท โกลจีพีเอส จำกัด GOALGPS CO.,LTD.</h5>
-          <h5 class="card-title">Project : ชำระภาษีปิโตรเลียม E-FILLING</h5>
-          <h6 class="card-title">Experience : 2023 - 2024 9 Month</h6>
-          <p>Role : QA / Software tester Manual</p>
-          <p>• Test Plan</p>
-          <p>• Design Testcase / Test Script / Test DATA / Expected Result</p>
-          <p>• Keep Results test sit,uat</p>
-          <p>• API Testing</p>
-          <p>• Pre uat for users</p>
-          <p>• User Manual</p>
+
+      <div class="hero-meta">
+        <div class="meta-card">
+          <div class="k">age</div>
+          <div class="v">27 ปี</div>
+        </div>
+        <div class="meta-card">
+          <div class="k">education</div>
+          <div class="v">Rajamangala University of Technology<br>B.A. Information System</div>
+        </div>
+        <div class="meta-card">
+          <div class="k">current role</div>
+          <div class="v">Outsource — AWARE CORPORATION LIMITED<br>Test Execution (Intermediate Level), Banking Project</div>
         </div>
       </div>
-      <div class="col-md-4">
-        <div class="card h-100" data-aos="zoom-in">
-          <h5 class="card-title">Outsource GeniusSoft Co.,Ltd Project AIS</h5>
-          <h5 class="card-title">Project : AIS eBiz Shop</h5>
-          <h6 class="card-title">Experience : 2024 - 2025 4 Month</h6>
-          <p>Role : Software tester Manual</p>
-          <p>• Design Testcase / Test Script / Test DATA / Expected Result</p>
-          <p>• Keep Results test sit,uat</p>
-          <p>• API Testing</p>
-          <p>• Pre uat for users</p>
-          <p>• User manual</p>
+    </section>
+
+    <section id="about">
+      <div class="section-head">
+        <span class="tag">suite: about</span>
+        <h2>About</h2>
+      </div>
+      <p class="about-text">
+        มีความรู้ความเข้าใจด้านการทดสอบซอฟต์แวร์ ทักษะการวิเคราะห์และออกแบบ Test Case
+        และทักษะการทดสอบในรูปแบบต่าง ๆ ตั้งแต่ Functional จนถึง Security รวมถึงพื้นฐาน
+        การทำงานกับฐานข้อมูลและภาพรวมทางธุรกิจ — ทุกข้อด้านล่างรันผ่านแล้ว
+      </p>
+
+      <div class="checklist">
+        <div class="check-row"><span class="mark">✓</span><span class="label">Functional Testing</span><span class="status">PASS</span></div>
+        <div class="check-row"><span class="mark">✓</span><span class="label">Performance Testing</span><span class="status">PASS</span></div>
+        <div class="check-row"><span class="mark">✓</span><span class="label">API Testing</span><span class="status">PASS</span></div>
+        <div class="check-row"><span class="mark">✓</span><span class="label">Security Testing</span><span class="status">PASS</span></div>
+        <div class="check-row"><span class="mark">✓</span><span class="label">Test Management & Defect Tracking Tools</span><span class="status">PASS</span></div>
+        <div class="check-row"><span class="mark">✓</span><span class="label">Database & SQL พื้นฐาน</span><span class="status">PASS</span></div>
+        <div class="check-row"><span class="mark">✓</span><span class="label">Business Analysis พื้นฐาน</span><span class="status">PASS</span></div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="section-head">
+        <span class="tag">suite: experience</span>
+        <h2>Work Experience</h2>
+      </div>
+
+      <div class="case">
+        <div class="case-head">
+          <div>
+            <div class="case-id">TC-003</div>
+            <div class="case-title">AIS eBiz Shop — GeniusSoft Co.,Ltd (Outsource, Project AIS)</div>
+          </div>
+          <div class="case-meta">
+            2024 – 2025 · 4 เดือน<br>
+            <span class="case-pass">Role: Software Tester Manual</span>
+          </div>
+        </div>
+        <div class="case-body">
+          <div class="steps-label">ระบบเปิดเบอร์ใหม่ผ่านเว็บไซต์ อำนวยความสะดวกให้นิติบุคคลเปิดเบอร์ใหม่ออนไลน์ได้ตลอด</div>
+          <ul>
+            <li>Design Testcase / Test Script / Test Data / Expected Result</li>
+            <li>Keep Results Test SIT, UAT</li>
+            <li>API Testing</li>
+            <li>Pre-UAT for users</li>
+            <li>User Manual</li>
+          </ul>
         </div>
       </div>
-    </div>
+
+      <div class="case">
+        <div class="case-head">
+          <div>
+            <div class="case-id">TC-002</div>
+            <div class="case-title">ชำระภาษีปิโตรเลียม E-FILING — GOALGPS CO.,LTD.</div>
+          </div>
+          <div class="case-meta">
+            2023 – 2024 · 9 เดือน<br>
+            <span class="case-pass">Role: QA / Software Tester Manual</span>
+          </div>
+        </div>
+        <div class="case-body">
+          <div class="steps-label">ระบบชำระภาษีเงินได้ปิโตรเลียม สำหรับบุคคลธรรมดาและนิติบุคคลยื่นแบบออนไลน์</div>
+          <ul>
+            <li>Test Plan</li>
+            <li>Design Testcase / Test Script / Test Data / Expected Result</li>
+            <li>Keep Results Test SIT, UAT</li>
+            <li>API Testing</li>
+            <li>Pre-UAT for users</li>
+            <li>User Manual</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="case">
+        <div class="case-head">
+          <div>
+            <div class="case-id">TC-001</div>
+            <div class="case-title">Internal System — บริษัท ซอฟต์สแควร์ อินเตอร์เนชั่นแนล จำกัด</div>
+          </div>
+          <div class="case-meta">
+            3 เดือน (ฝึกงาน)<br>
+            <span class="case-pass">Role: Junior Developer</span>
+          </div>
+        </div>
+        <div class="case-body">
+          <div class="steps-label">ระบบภายในองค์กร</div>
+          <ul>
+            <li>Confirm customer requirements from senior developer</li>
+            <li>Design database</li>
+            <li>Develop both front-end and back-end</li>
+            <li>Present the project and provide weekly progress</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="section-head">
+        <span class="tag">suite: skills</span>
+        <h2>Skills</h2>
+      </div>
+      <div class="checklist" style="margin-bottom:32px;">
+        <div class="check-row"><span class="mark">▸</span><span class="label">Create Testcase, Test Script, Test Step, Test Data, Expected Result</span><span class="status">PASS</span></div>
+        <div class="check-row"><span class="mark">▸</span><span class="label">Create Result Test SIT / UAT</span><span class="status">PASS</span></div>
+        <div class="check-row"><span class="mark">▸</span><span class="label">API Testing</span><span class="status">PASS</span></div>
+        <div class="check-row"><span class="mark">▸</span><span class="label">Pre-UAT</span><span class="status">PASS</span></div>
+        <div class="check-row"><span class="mark">▸</span><span class="label">Coordinate with Developer & System Analyst teams</span><span class="status">PASS</span></div>
+        <div class="check-row"><span class="mark">▸</span><span class="label">Create User Manual</span><span class="status">PASS</span></div>
+        <div class="check-row"><span class="mark">▸</span><span class="label">Knowledge of SQL / Query</span><span class="status">PASS</span></div>
+      </div>
+
+      <div class="section-head">
+        <span class="tag">tools</span>
+        <h2 style="font-size:16px;color:var(--muted);font-weight:500;">Tools in use</h2>
+      </div>
+      <div class="tools-grid">
+        <div class="tool-chip">DBeaver</div>
+        <div class="tool-chip">Postman</div>
+        <div class="tool-chip">JIRA</div>
+        <div class="tool-chip">Confluence</div>
+        <div class="tool-chip">Microsoft Azure</div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="run-line"><span class="prompt">$</span> cat contact.txt</div>
+      <div class="contact-box">
+        <div class="head">// reach me</div>
+        <a class="email" href="mailto:ckt.chatdanai@gmail.com">ckt.chatdanai@gmail.com</a>
+        <div class="footnote">Software Tester (QA) · Bangkok, Thailand</div>
+      </div>
+    </footer>
+
   </div>
-</section>
 
-<!-- RESUME -->
-<section id="resume" class="bg-light">
-  <div class="container" data-aos="fade-up">
-    <h2 class="fw-bold mb-4">Resume</h2>
-    <div class="resume-box">
-      <!-- <h4>ประวัติส่วนตัว</h4>
-      <p>นักพัฒนา Web App มืออาชีพ</p>
-      <hr> <-->
-      <h5>ทักษะ</h5>
-      <ul>
-        <li>Create Testcase , Test Script , Test Step , TestData , Expected result</li>
-        <li>Create Rusult Test SIT / UAT</li>
-        <li>Api Testing</li>
-        <li>Pre-UAT</li>
-        <li>Coordinate with the Developer team & System Analyst team</li>
-        <li>Create User manual</li>
-        <li>Knowledge SQL / Query</li>
-      </ul>
-      <h5>Tools</h5>
-      <ul>
-        <li>Dbeaver</li>
-        <li>Postman</li>
-        <li>JIRA & Confluence</li>
-        <li>Microsoft Azure</li>
-      </ul>
-      <hr>
-      <h5>ประสบการณ์</h5>
-      <ul>
-        <li>ฝึกงานในตำแหน่ง Junior Develop ทำระบบภายในองค์กร</li>
-        <li>ระบบ ชำระภาษีเงินได้ปิโตรเลียม E-FILLING เพื่อให้ผู้ประกอบการทั้ง บุคคลธรรมดา และ นิติบุคคล สามารถยื่นแบบออนไลน์ได้</li>
-        <li>ระบบ AIS eBiz Shop เป็นระบบเปิดเบอร์ใหม่ผ่านเว็บไซต์ เพื่ออำนวยความสะดวกให้นิติบุคคลสามารถเปิดเบอร์ใหม่ออนไลน์ได้ตลอด</li>
-      </ul>
-      <hr>
-      <h5>ติดต่อ</h5>
-      <p>Email: ckt.chatdanai@gmail.com</p>
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section id="contact">
-  <div class="container" data-aos="fade-up">
-    <h2 class="fw-bold mb-4">Contact</h2>
-    <p>ติดต่อผ่าน Email หรือ เบอร์โทรศัพท์ 098-839-0034</p>
-  </div>
-</section>
-
-<!-- Back to top -->
-<button id="backToTop">&uarr;</button>
-
-<!-- Scripts -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-
-<script>
-  AOS.init();
-
-  // Scroll to top button
-  const backToTop = document.getElementById("backToTop");
-  window.addEventListener("scroll", () => {
-    backToTop.style.display = window.scrollY > 350 ? "block" : "none";
-  });
-  backToTop.onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
-
-  // Smooth scroll for navbar links
-  document.querySelectorAll('a.nav-link').forEach(link => {
-    link.addEventListener("click", function(e) {
-      const target = document.querySelector(this.getAttribute("href"));
-      if(target) {
-        e.preventDefault();
-        target.scrollIntoView({ behavior: "smooth" });
-      }
+  <script>
+    // single orchestrated moment: header status flips from RUNNING to PASSED once page has loaded
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        const status = document.getElementById('topbar-status');
+        if (status){
+          status.textContent = 'PASSED ✓';
+          status.style.color = '#5FBF7A';
+        }
+      }, 900);
     });
-  });
+  </script>
 
-  // Fix MyPortfolio click
-  document.querySelector('.navbar-brand').addEventListener('click', function(e) {
-    e.preventDefault();
-    const target = document.querySelector('#home');
-    if(target) {
-      target.scrollIntoView({ behavior: "smooth" });
-    }
-  });
-
-  // Theme toggle button
-  const themeBtn = document.getElementById("themeToggle");
-  themeBtn.addEventListener("click", () => {
-    document.body.classList.toggle("dark-mode");
-    themeBtn.textContent = document.body.classList.contains("dark-mode") ? "☀ Light (Blue)" : "🌙 Dark (Blue)";
-  });
-</script>
 </body>
 </html>
